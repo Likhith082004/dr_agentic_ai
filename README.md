@@ -1,42 +1,46 @@
-\# DR Agentic AI – Retina Disease Detector
+# 👁️ DR Agentic AI – Retina Disease Detector  
+### Early Diabetic Retinopathy & Macular Edema Prediction using Deep Learning
 
+DR Agentic AI is a Flask-based web application that allows users to upload retina (fundus) images and receive:
 
+- **Diabetic Retinopathy (DR) Stage Prediction**  
+- **Confidence Score**
+- **Macular Edema Risk Estimation**
+- **Grad-CAM Heatmap Visualization**
+- **Chatbot Assistant for DR & Medical Queries**
 
-This project uses a deep learning model (ResNet50) to detect:
+This project demonstrates how deep learning models (ResNet-50) can assist with early DR screening for educational and research purposes.
 
-\- Diabetic Retinopathy (DR) stage
+---
 
-\- Macular Edema risk
+## 🚀 **Features**
 
-\- Grad-CAM heatmaps for explainability
+### ✅ Intelligent Prediction  
+- Classifies DR into:  
+  **No DR, Mild, Moderate, Severe, Proliferative DR**
 
+### 🎯 Confidence Score  
+- Shows model confidence in prediction (%)
 
+### 🧠 Macular Edema Estimation  
+- Rule-based edema risk detection linked to DR severity
 
-\## Features
+### 🔥 Grad-CAM Heatmap  
+- Highlights regions influencing the model’s prediction  
+- Helps understand lesion areas (microaneurysms, exudates, hemorrhages)
 
-\- Retina fundus image upload (drag \& drop)
+### 💬 AI Chatbot  
+- Ask medical questions  
+- Understand prediction results  
+- Learn more about DR & ME
 
-\- DR stage prediction (No DR → Proliferative DR)
+### 🎨 Modern UI  
+- Glassmorphism + Neon gradient design  
+- Drag-and-drop image upload  
+- Animated loader  
+- Fully responsive layout
 
-\- Macular Edema risk estimation (No / Mild / High)
+---
 
-\- Grad-CAM heatmap visualization
-
-\- Chatbot assistant for basic explanations
-
-\- Stylish UI (glassmorphism, gradients, responsive)
-
-
-
-\## How to Run Locally
-
-
-
-```bash
-
-pip install -r requirements.txt
-
-python app.py
-
-
+## 📁 **Project Structure**
 
