@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DR Agentic AI – Retina Disease Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader-wrapper" style="display: none;">
+    <div class="loader"></div>
+    <p>Analyzing image…</p>
+  </div>
+
+  <div class="gradient-bg"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">DR<span>Agentic</span>AI</div>
+    <nav>
+      <a href="#upload">Upload</a>
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Early Diabetic Retinopathy Detection<br><span>Powered by Deep Learning</span></h1>
+        <p>
+          Upload a retina (fundus) image and let our AI model assist in
+          identifying diabetic retinopathy stages and macular edema risk.
+        </p>
+        <a href="#upload" class="primary-btn">Get Started</a>
+      </div>
+
+      <div class="hero-card">
+        <div class="pulse-ring"></div>
+        <div class="hero-inner">
+          <h3>Real-time Prediction</h3>
+          <p>Fast, intuitive and made for clinical learning & research demos.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- UPLOAD SECTION -->
+    <section id="upload" class="upload-section">
+      <div class="glass-card">
+
+        <h2>Upload Fundus Image</h2>
+        <p>Supported formats: <b>.png, .jpg, .jpeg</b></p>
+
+        <form id="uploadForm" action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+          <label for="image" class="drop-area" id="dropArea">
+            <input type="file" id="image" name="image" accept="image/*" hidden />
+            <div class="drop-icon">📤</div>
+            <p class="drop-text">
+              Drag & drop an image here<br>
+              <span>or click to browse</span>
+            </p>
+          </label>
+
+          <div class="preview-wrapper" id="previewWrapper" style="display:none;">
+            <img id="previewImage" alt="Preview" />
+          </div>
+
+          <button type="submit" class="primary-btn submit-btn">
+            Analyse Image
+          </button>
+        </form>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash-msg">
+              {% for msg in messages %}
+                <p>{{ msg }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <!-- RESULT -->
+        {% if prediction %}
+          <div class="result-card">
+
+            <h3>Prediction Result</h3>
+            <div class="result-grid">
+
+              <!-- LEFT PANEL -->
+              <div>
+                <p class="label">Diagnosis</p>
+                <p class="value">{{ prediction.label }}</p>
+
+                <p class="label" style="margin-top:12px;">Confidence</p>
+                <p class="value">{{ prediction.confidence }}%</p>
+
+                <p class="label" style="margin-top:12px;">Macular Edema Risk</p>
+                <p class="value">{{ prediction.edema }}</p>
+              </div>
+
+              <!-- ORIGINAL IMAGE -->
+              <div class="result-image">
+                <h4>Input Image</h4>
+                <img src="{{ prediction.image_path }}" alt="Uploaded image" />
+              </div>
+
+              <!-- HEATMAP -->
+              <div class="result-image">
+                <h4>Grad-CAM Heatmap</h4>
+                <img src="{{ prediction.heatmap }}" alt="Heatmap" />
+              </div>
+
+            </div>
+          </div>
+        {% endif %}
+
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="info-section">
+      <h2>About the Project</h2>
+      <p>
+        DR Agentic AI uses deep learning to detect diabetic retinopathy stages and
+        macular edema risk using retinal fundus images. This tool is designed for
+        academic demonstrations and visual learning.
+      </p>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="info-section">
+      <h2>How It Works</h2>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <h3>Pre-processing</h3>
+          <p>Images are scaled, normalized, and enhanced for best accuracy.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">2</span>
+          <h3>Deep Learning Analysis</h3>
+          <p>The ResNet-based model analyzes retinal vessels and lesions.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-number">3</span>
+          <h3>Risk Prediction</h3>
+          <p>The model predicts DR grade, edema risk, and Grad-CAM attention regions.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 DR Agentic AI · Built for academic use</p>
+  </footer>
+
+
+  <!-- CHATBOT BUTTON -->
+  <div id="chatbotButton" class="chatbot-button">💬</div>
+
+  <!-- CHATBOT WINDOW -->
+  <div id="chatbotWindow" class="chatbot-window">
+    <div class="chat-header">
+      DR Agentic Chatbot
+      <span id="closeChat" class="close-chat">✖</span>
+    </div>
+
+    <div id="chatBody" class="chat-body"></div>
+
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask something..." />
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Ignore virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded images
+static/uploads/*
+
+# IDE files
+.vscode/
+.idea/

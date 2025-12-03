@@ -1,0 +1,124 @@
+/* --------------------------
+   ELEMENT REFERENCES
+---------------------------*/
+const dropArea = document.getElementById("dropArea");
+const fileInput = document.getElementById("image");
+const previewWrapper = document.getElementById("previewWrapper");
+const previewImage = document.getElementById("previewImage");
+const form = document.getElementById("uploadForm");
+const loader = document.getElementById("loader");
+
+// Chatbot Elements
+const chatBtn = document.getElementById("chatbotButton");
+const chatWindow = document.getElementById("chatbotWindow");
+const closeChat = document.getElementById("closeChat");
+const sendBtn = document.getElementById("sendBtn");
+const chatInput = document.getElementById("chatInput");
+const chatBody = document.getElementById("chatBody");
+
+/* --------------------------
+   DRAG & DROP + CLICK UPLOAD
+---------------------------*/
+if (dropArea && fileInput) {
+  
+  // Click to open file chooser
+  dropArea.addEventListener("click", () => fileInput.click());
+
+  // File selected manually
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) showPreview(file);
+  });
+
+  // Drag over
+  ["dragenter", "dragover"].forEach((eventName) => {
+    dropArea.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      dropArea.classList.add("drag-over");
+    });
+  });
+
+  // Drag leave or drop
+  ["dragleave", "drop"].forEach((eventName) => {
+    dropArea.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      dropArea.classList.remove("drag-over");
+    });
+  });
+
+  // On drop
+  dropArea.addEventListener("drop", (e) => {
+    const files = e.dataTransfer.files;
+    if (files && files[0]) {
+      fileInput.files = files;
+      showPreview(files[0]);
+    }
+  });
+}
+
+/* --------------------------
+   IMAGE PREVIEW
+---------------------------*/
+function showPreview(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    previewImage.src = e.target.result;
+    previewWrapper.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+}
+
+/* --------------------------
+   SHOW LOADER ON SUBMIT
+---------------------------*/
+if (form && loader) {
+  form.addEventListener("submit", () => {
+    loader.style.display = "flex";  // show loader
+  });
+}
+
+/* --------------------------
+   CHATBOT OPEN/CLOSE
+---------------------------*/
+chatBtn.onclick = () => {
+  chatWindow.style.display = "flex";
+};
+
+closeChat.onclick = () => {
+  chatWindow.style.display = "none";
+};
+
+/* --------------------------
+   SEND CHAT MESSAGE
+---------------------------*/
+sendBtn.onclick = sendMessage;
+
+chatInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") sendMessage();
+});
+
+function sendMessage() {
+  const msg = chatInput.value.trim();
+  if (!msg) return;
+
+  // Display user message
+  chatBody.innerHTML += `<div class="chat-message user-msg">${msg}</div>`;
+  chatInput.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  // Send to Flask API
+  fetch("/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: msg })
+  })
+    .then(res => res.json())
+    .then(data => {
+      chatBody.innerHTML += `<div class="chat-message bot-msg">${data.reply}</div>`;
+      chatBody.scrollTop = chatBody.scrollHeight;
+    })
+    .catch(() => {
+      chatBody.innerHTML += `<div class="chat-message bot-msg">Error connecting to chatbot.</div>`;
+      chatBody.scrollTop = chatBody.scrollHeight;
+    });
+}
